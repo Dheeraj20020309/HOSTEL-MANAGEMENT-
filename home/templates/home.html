@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Hostel Management</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      background: url("{% static 'images/back.avif' %}") no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.6rem;
+      color: #fff;
+    }
+    .nav-link {
+      color: #f5f5f5;
+      font-weight: 500;
+    }
+    .nav-link:hover {
+      color: #ffcbf2;
+    }
+    .welcome-section {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 40px;
+      margin: 100px auto;
+      max-width: 700px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .welcome-section h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+    .welcome-section p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+    }
+    footer {
+      background: rgba(0,0,0,0.3);
+      color: #eee;
+      padding: 10px;
+      text-align: center;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">ONLINE HOSTEL MANAGEMENT</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'studentinfo' %}">STUDENT INFO</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'available_rooms' %}">ROOMS</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'mess_bills' %}">MESS BILL</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'fees' %}">FEES</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'attendance_all' %}">ATTENDANCE AND SECURITY</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'reports_home' %}">REPORTS AND ANALYTICS</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container welcome-section">
+    <h1>Welcome to Online Hostel Management System</h1>
+    <p>Manage Students, Rooms, Mess Bills, Fees, and more with ease.</p>
+  </div>
+
+  <footer>
+    &copy; 2025 Online Hostel Management
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,88 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Report</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url("{% static 'images/back.avif' %}") no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Arial', sans-serif;
+    }
+    .report-container {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 800px;
+      margin: 80px auto;
+      backdrop-filter: blur(8px);
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    }
+    h2, h3 {
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .report-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      background: rgba(155, 89, 182, 0.9);
+      color: white;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<div class="report-container">
+  <h2>Financial Report</h2>
+
+  <div class="report-box">
+    <p><b>Total Fees Collected:</b> ₹{{ total_collected }}</p>
+    <p><b>Total Expenditure:</b> ₹{{ total_expense }}</p>
+    <p><b>Net Balance:</b> ₹{{ balance }}</p>
+  </div>
+
+  <h3>Monthly Collection</h3>
+<div class="report-box">
+  <ul>
+    {% for month in monthly_collection %}
+      <li>{{ month.month_name }}: ₹{{ month.total }}</li>
+    {% empty %}
+      <li>No collection data available</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<h3>Monthly Expenditure</h3>
+<div class="report-box">
+  <ul>
+    {% for month in monthly_expense %}
+      <li>{{ month.month_name }}: ₹{{ month.total }}</li>
+    {% empty %}
+      <li>No expense data available</li>
+    {% endfor %}
+  </ul>
+</div>
+</div>
+
+</body>
+</html>
